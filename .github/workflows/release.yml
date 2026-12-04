@@ -62,26 +62,28 @@ jobs:
                   f"Release tag must be {expected_tag}, got {os.environ['GITHUB_REF_NAME']}."
               )
 
-          catalog = json.loads(Path("data/grammars/catalog.json").read_text(encoding="utf-8"))
+          source_root = Path("src")
+          archive_dir = source_root / "data/grammars"
+          catalog = json.loads((archive_dir / "catalog.json").read_text(encoding="utf-8"))
           expected = [package["dataArchivePath"] for package in catalog["packages"]]
           if len(expected) != len(set(expected)):
               raise SystemExit("Grammar catalog contains duplicate archive paths.")
           if any(not path.startswith("data/grammars/") or not path.endswith(".zip") for path in expected):
               raise SystemExit("Grammar catalog contains an invalid archive path.")
 
-          actual = {str(path) for path in Path("data/grammars").glob("*.zip")}
-          expected_set = set(expected)
+          actual = set(archive_dir.glob("*.zip"))
+          expected_set = {source_root / path for path in expected}
           missing = sorted(expected_set - actual)
           extra = sorted(actual - expected_set)
           if missing or extra:
               details = []
               if missing:
-                  details.append("missing: " + ", ".join(missing))
+                  details.append("missing: " + ", ".join(map(str, missing)))
               if extra:
-                  details.append("extra: " + ", ".join(extra))
+                  details.append("extra: " + ", ".join(map(str, extra)))
               raise SystemExit("Grammar archive catalog mismatch (" + "; ".join(details) + ").")
 
-          Path(sys.argv[1]).write_text("\n".join(sorted(expected_set)) + "\n", encoding="utf-8")
+          Path(sys.argv[1]).write_text("\n".join(map(str, sorted(expected_set))) + "\n", encoding="utf-8")
           print(f"Validated {len(expected_set)} grammar archives from catalog.json.")
           PY
 

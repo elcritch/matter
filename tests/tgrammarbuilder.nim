@@ -78,8 +78,8 @@ proc newFixture(): GrammarFixture =
   GrammarFixture(
     root: root,
     source: source,
-    archive: root / "data/grammars/matter-example-1.0.0.zip",
-    catalog: root / "data/grammars/catalog.json",
+    archive: root / "src/data/grammars/matter-example-1.0.0.zip",
+    catalog: root / "src/data/grammars/catalog.json",
     formatterLog: formatterLog,
     environment: environment,
   )
