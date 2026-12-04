@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "tools" / "grammar_manifest.json"
-DATA_DIR = ROOT / "data" / "grammars"
+DATA_DIR = ROOT / "src" / "data" / "grammars"
 NIM_PATH = ROOT / "src" / "matter" / "grammarpackages.nim"
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 ZIP_COMPRESSION = zipfile.ZIP_DEFLATED
@@ -438,7 +438,7 @@ def regenerate(manifest: dict) -> None:
 
 def verify(manifest: dict, catalog_path: Path = DATA_DIR / "catalog.json") -> None:
   if not catalog_path.exists():
-    raise RuntimeError("missing data/grammars/catalog.json; run regenerateGrammars")
+    raise RuntimeError(f"missing {catalog_path}; run regenerateGrammars")
   catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
   for key in (
       "archiveFormat", "moeSourceCommit", "moeMappings", "sourceVsixSha256",

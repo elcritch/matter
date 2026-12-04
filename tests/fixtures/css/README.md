@@ -58,7 +58,7 @@ cmp /tmp/css-reference.jsonl /tmp/css-matter.jsonl
 
 For the HTML snapshot, give the reference tool a directory containing this CSS
 grammar and the `.tmLanguage`/`.tmLanguage.json` files extracted from
-`data/grammars/vscode-html-1.95.3.zip` and
-`data/grammars/vscode-javascript-1.95.3.zip`. Select `text.html.derivative` and
+`src/data/grammars/vscode-html-1.95.3.zip` and
+`src/data/grammars/vscode-javascript-1.95.3.zip`. Select `text.html.derivative` and
 `tests/fixtures/html/features.html`. The reference tool removes synthetic
 newline tokens and converts UTF-16 positions to visible UTF-8 byte ranges.
