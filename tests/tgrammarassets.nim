@@ -7,7 +7,7 @@ let catalog = parseJson(catalogContents)
 
 suite "grammar release asset metadata":
   test "embeds every packaged ZIP from the generated catalog":
-    check grammarReleaseAssets.len == catalog["packages"].len
+    check grammarReleaseAssets().len == catalog["packages"].len
     for package in catalog["packages"]:
       let packageKey = package["namespace"].getStr() & "." & package["name"].getStr()
       let asset = findGrammarReleaseAsset(packageKey)
