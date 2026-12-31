@@ -24,8 +24,10 @@ nim r tests/tmatter.nim
 `grammarpackages` contains pinned source, license, archive, and direct-download
 metadata for all 35 syntax modes in Moe at commit
 `0dcc33b87cf672e727c54d39b48bd81cc68e6c2c`, plus additional catalogued
-grammars. The stripped, DEFLATE-compressed ZIP archives live under `data/grammars/`;
-they retain only allowlisted TextMate grammar files plus the source package
+grammars. The stripped, DEFLATE-compressed ZIP archives live under
+`src/data/grammars/` in the checkout so they ship with the Nim package.
+The catalog's archive paths are relative to the package source directory.
+The ZIPs retain only allowlisted TextMate grammar files plus the source package
 manifest, license, and provenance. They never need `npx` to download or use.
 
 ```nim
@@ -42,7 +44,7 @@ for grammar in importedGrammars("cpp"):
 
 `importedGrammars("cpp")` yields the primary grammar and the support grammars
 from its archive. The catalog includes Matter and upstream archive SHA-256 values;
-[`data/grammars/NOTICES.md`](data/grammars/NOTICES.md) records the complete
+[`src/data/grammars/NOTICES.md`](src/data/grammars/NOTICES.md) records the complete
 redistribution notice and provenance list.
 
 Terraform configuration and rendered plan output are available independently:
@@ -123,7 +125,7 @@ catalog JSON is embedded with `staticRead` and parsed from that embedded data,
 so selecting a URL performs no runtime metadata file or network I/O. The
 release workflow runs the test suite and offline archive verification before it
 creates a `v*` GitHub Release and uploads every
-`data/grammars/*.zip` asset. If the release already exists, the workflow uploads
+`src/data/grammars/*.zip` asset. If the release already exists, the workflow uploads
 or replaces its grammar archives, so publishing can resume after a partial run.
 
 To refresh pinned source files after intentionally editing

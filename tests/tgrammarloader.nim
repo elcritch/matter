@@ -51,9 +51,10 @@ suite "grammar package loader":
     discard registry.loadGrammar("text.html.markdown")
 
   test "loads support grammars from one bundled archive":
-    let root = currentSourcePath.parentDir.parentDir
+    let sourceDirectory = currentSourcePath.parentDir.parentDir / "src"
     let registry = newRegistry()
-    let loaded = registry.loadGrammarPackage(zipResourceSource(root), "source.nim")
+    let loaded =
+      registry.loadGrammarPackage(zipResourceSource(sourceDirectory), "source.nim")
     check "source.nim" in loaded.loadedScopeNames
     check "source.nimble" in loaded.loadedScopeNames
     discard registry.loadGrammar("source.nim")

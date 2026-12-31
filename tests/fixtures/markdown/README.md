@@ -89,7 +89,7 @@ from pathlib import Path
 from zipfile import ZipFile
 out = Path('/tmp/matter-reference-grammars')
 out.mkdir(exist_ok=True)
-for archive in sorted(Path('data/grammars').glob('*.zip')):
+for archive in sorted(Path('src/data/grammars').glob('*.zip')):
     with ZipFile(archive) as z:
         for name in z.namelist():
             if name.endswith(('.tmLanguage', '.tmLanguage.json')):

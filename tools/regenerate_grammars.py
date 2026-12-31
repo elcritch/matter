@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "tools" / "grammar_manifest.json"
-DATA_DIR = ROOT / "data" / "grammars"
+DATA_DIR = ROOT / "src" / "data" / "grammars"
 NIM_PATH = ROOT / "src" / "matter" / "grammarpackages.nim"
 # Beside the code that embeds it (grammarassets.nim): nimble installs only srcDir.
 CATALOG_PATH = ROOT / "src" / "matter" / "grammarcatalog.json"
@@ -440,7 +440,7 @@ def regenerate(manifest: dict) -> None:
 
 def verify(manifest: dict, catalog_path: Path = CATALOG_PATH) -> None:
   if not catalog_path.exists():
-    raise RuntimeError("missing src/matter/grammarcatalog.json; run regenerateGrammars")
+    raise RuntimeError(f"missing {catalog_path}; run regenerateGrammars")
   catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
   for key in (
       "archiveFormat", "moeSourceCommit", "moeMappings", "sourceVsixSha256",

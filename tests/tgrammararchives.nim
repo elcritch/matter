@@ -17,7 +17,7 @@ suite "bundled grammar archives":
     let root = currentSourcePath.parentDir.parentDir
     var archives = initTable[string, Table[string, string]]()
     for package in knownPackages:
-      let path = root / package.dataArchivePath
+      let path = root / "src" / package.dataArchivePath
       check fileExists(path)
       archives[package.dataArchivePath] = readZip(path)
       check archives[package.dataArchivePath].hasKey("LICENSE")

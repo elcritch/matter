@@ -53,10 +53,17 @@ proc extractZipMember(path, member: string): Option[string] =
 proc zipResourceSource*(baseDirectory = "."): GrammarResourceSource =
   ## Return a callback that reads and caches members from standard ZIP archives.
   ##
-  ## `baseDirectory` contains the catalog's relative `dataArchivePath` files.
+  ## `baseDirectory` is the package source directory or the checkout root.
   ## The callback caches extracted members after their first successful read.
+  let sourceDirectory = baseDirectory / "src"
+  let archiveBase =
+    if dirExists(baseDirectory / "data" / "grammars") or
+        not dirExists(sourceDirectory / "data" / "grammars"):
+      baseDirectory
+    else:
+      sourceDirectory
   let source = ZipSource(
-    baseDirectory: baseDirectory, archives: initTable[string, Table[string, string]]()
+    baseDirectory: archiveBase, archives: initTable[string, Table[string, string]]()
   )
   result = proc(contribution: GrammarContribution): Option[string] =
     let archivePath = source.baseDirectory / contribution.dataArchivePath
