@@ -119,10 +119,11 @@ if found.isSome:
   echo cpp.downloadUrl(Upstream)                # Pinned upstream source archive
 ```
 
-`grammarReleaseAssets` contains one `GrammarReleaseAsset` per packaged ZIP;
-use `findGrammarReleaseAsset("namespace.name")` to select one. Its generated
-catalog JSON is embedded with `staticRead` and parsed from that embedded data,
-so selecting a URL performs no runtime metadata file or network I/O. The
+`grammarReleaseAssets()` returns one `GrammarReleaseAsset` per packaged ZIP;
+use `findGrammarReleaseAsset("namespace.name")` to select one. The generated
+catalog JSON is embedded with `staticRead` and each call parses that embedded
+data, so selecting a URL performs no runtime metadata file or network I/O.
+Programs that call neither proc do not embed the catalog. The
 release workflow runs the test suite and offline archive verification before it
 creates a `v*` GitHub Release and uploads every
 `src/data/grammars/*.zip` asset. If the release already exists, the workflow uploads

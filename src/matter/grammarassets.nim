@@ -37,7 +37,11 @@ const
 func assetName(archivePath: string): string =
   archivePath.rsplit('/', maxsplit = 1)[^1]
 
-proc parseGrammarReleaseAssets(): seq[GrammarReleaseAsset] =
+proc grammarReleaseAssets*(): seq[GrammarReleaseAsset] =
+  ## Returns every grammar ZIP uploaded with each Matter release.
+  ##
+  ## Each call parses the embedded catalog, so keep the result when you need it
+  ## more than once. Programs that never read the catalog do not embed it.
   let catalog = parseJson(grammarCatalog)
   for package in catalog["packages"]:
     let archivePath = package["dataArchivePath"].getStr()
@@ -54,9 +58,6 @@ proc parseGrammarReleaseAssets(): seq[GrammarReleaseAsset] =
       pinnedSourceUrl: sourceUrl,
       pinnedVsixUrl: if sourceKind == "vsix": sourceUrl else: "",
     )
-
-let grammarReleaseAssets* = parseGrammarReleaseAssets()
-## Every grammar ZIP uploaded with each Matter release.
 
 func githubReleaseAssetUrl*(asset: GrammarReleaseAsset, releaseTag: string): string =
   ## Returns this asset's URL on the exact Matter release identified by `releaseTag`.
@@ -92,7 +93,8 @@ func downloadUrl*(
 
 proc findGrammarReleaseAsset*(packageKey: string): Option[GrammarReleaseAsset] =
   ## Finds a grammar release asset by its upstream extension ID.
-  for asset in grammarReleaseAssets:
+  ## Each call parses the embedded catalog.
+  for asset in grammarReleaseAssets():
     if asset.packageKey == packageKey:
       return some(asset)
   none(GrammarReleaseAsset)
