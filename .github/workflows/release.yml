@@ -64,7 +64,7 @@ jobs:
 
           source_root = Path("src")
           archive_dir = source_root / "data/grammars"
-          catalog = json.loads((archive_dir / "catalog.json").read_text(encoding="utf-8"))
+          catalog = json.loads(Path("src/matter/grammarcatalog.json").read_text(encoding="utf-8"))
           expected = [package["dataArchivePath"] for package in catalog["packages"]]
           if len(expected) != len(set(expected)):
               raise SystemExit("Grammar catalog contains duplicate archive paths.")
@@ -84,7 +84,7 @@ jobs:
               raise SystemExit("Grammar archive catalog mismatch (" + "; ".join(details) + ").")
 
           Path(sys.argv[1]).write_text("\n".join(map(str, sorted(expected_set))) + "\n", encoding="utf-8")
-          print(f"Validated {len(expected_set)} grammar archives from catalog.json.")
+          print(f"Validated {len(expected_set)} grammar archives from grammarcatalog.json.")
           PY
 
       - name: Publish GitHub Release
